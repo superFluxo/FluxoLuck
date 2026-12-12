@@ -47,13 +47,10 @@
         .menu-list { display: flex; flex-direction: column; gap: 16px; }
         .card { border-radius: 24px; padding: 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; position: relative; transition: transform 0.15s; box-shadow: 0 10px 30px rgba(0,0,0,0.5); overflow: hidden; }
         .card:active { transform: scale(0.96); }
-        .card::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%); transform: rotate(45deg); transition: 0.5s; pointer-events: none; }
-        .card:active::after { left: 100%; }
         .card::before { content: ''; position: absolute; top: -6px; left: 0; width: 100%; height: 12px; background-image: radial-gradient(circle, var(--bg) 6px, transparent 6.5px); background-size: 20px 12px; background-position: 10px 0; background-repeat: repeat-x; }
         .card h3 { margin: 0 0 6px 0; font-size: 22px; font-weight: 900; display: flex; align-items: center; gap: 8px; text-shadow: 0 2px 5px rgba(0,0,0,0.3); }
         .card p { margin: 0; font-size: 13px; font-weight: 600; opacity: 0.9; }
         .card-icon { font-size: 55px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.4)); }
-        .badge-new { background: white; color: black; font-size: 10px; padding: 3px 8px; border-radius: 10px; font-weight: 900; text-transform: uppercase; box-shadow: 0 2px 10px rgba(255,255,255,0.3); }
         .c-red { background: linear-gradient(135deg, #ff4757 0%, #c0392b 100%); }
         .c-green { background: linear-gradient(135deg, #2ed573 0%, #1e8449 100%); }
         .c-orange { background: linear-gradient(135deg, #ffa502 0%, #d35400 100%); }
@@ -127,7 +124,7 @@
                 <div class="card-icon">🧰</div>
             </div>
             <div class="card c-green" onclick="nav('screen-slots')">
-                <div><h3>Слоты <span class="badge-new">Новое</span></h3><p>Собирайте подарки и ловите фриспины</p></div>
+                <div><h3>Слоты</h3><p>Собирайте подарки и ловите фриспины</p></div>
                 <div class="card-icon">🎰</div>
             </div>
             <div class="card c-orange" onclick="nav('screen-upgrade')">
@@ -156,9 +153,7 @@
     <div class="screen" id="screen-slots">
         <button class="back-btn" onclick="nav('screen-menu')">← Назад</button>
         <div class="game-box">
-            <div class="slot-machine">
-                <div class="reel" id="reel1">7</div><div class="reel" id="reel2">7</div><div class="reel" id="reel3">7</div>
-            </div>
+            <div class="slot-machine"><div class="reel" id="r1">7</div><div class="reel" id="r2">7</div><div class="reel" id="r3">7</div></div>
             <button class="action-btn" onclick="spinSlots()">Крутить (100 ⭐)</button>
         </div>
     </div>
@@ -253,7 +248,7 @@
             document.getElementById(id).classList.add('active');
         };
 
-        // --- КЕЙСЫ ---
+        // --- КЕЙСЫ С ЦЕНАМИ ---
         const cases = [
             { price: 100, icon: '📦', name: 'Стартовый' },
             { price: 500, icon: '🎁', name: 'Обычный' },
@@ -264,7 +259,7 @@
         ];
 
         const giftsPool = [
-            { icon: '⭐', name: '100 Звезд', value: 100 },
+            { icon: '⭐', name: 'Звезда', value: 100 },
             { icon: '🍦', name: 'Мороженое', value: 50 },
             { icon: '🧸', name: 'Мишка', value: 200 },
             { icon: '💎', name: 'Алмаз', value: 500 },
@@ -300,7 +295,7 @@
             track.style.transition = 'none';
             track.style.transform = 'translateX(0px)';
 
-            let winGift = giftsPool[Math.floor(Math.random() * giftsPool.length)];
+            const winGift = giftsPool[Math.floor(Math.random() * giftsPool.length)];
             const winIndex = 45;
             track.children[winIndex].innerHTML = winGift.icon;
 
@@ -315,7 +310,7 @@
                 document.getElementById('roulette-overlay').style.display = 'none';
                 document.getElementById('result-icon').innerText = winGift.icon;
                 document.getElementById('result-title').innerText = 'Победа!';
-                document.getElementById('result-desc').innerText = `Вы выбили: ${winGift.name}`;
+                document.getElementById('result-desc').innerText = `Вы выбили: ${winGift.name} (${winGift.value} ⭐)`; // ТУТ ЦЕНА
                 document.getElementById('result-modal').style.display = 'flex';
                 changeBalance(winGift.value);
             }, 4100);
@@ -328,7 +323,7 @@
             if (balance < 100) return alert('Мало звезд!');
             if(!await changeBalance(-100)) return;
 
-            const r1 = document.getElementById('reel1'), r2 = document.getElementById('reel2'), r3 = document.getElementById('reel3');
+            const r1 = document.getElementById('r1'), r2 = document.getElementById('r2'), r3 = document.getElementById('r3');
             r1.innerText = '...'; r2.innerText = '...'; r3.innerText = '...';
 
             setTimeout(() => {
